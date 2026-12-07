@@ -17,7 +17,7 @@ public class GeminiClient {
         if (key == null || key.isBlank())
             throw new IllegalStateException("Не задано змінну середовища GEMINI_API_KEY.");
 
-        String model = System.getenv().getOrDefault("GEMINI_MODEL", "gemini-2.0-flash");
+        String model = System.getenv().getOrDefault("GEMINI_MODEL", "gemini-2.5-flash");
         StringBuilder safeData = new StringBuilder();
         safeData.append("Статистика підписок: ").append(stats).append(". ");
         safeData.append("Типи та дати завершення без імен користувачів: ");
@@ -33,8 +33,8 @@ public class GeminiClient {
         String requestJson = mapper.writeValueAsString(Map.of(
                 "contents", List.of(Map.of("parts", List.of(Map.of("text", prompt))))
         ));
-        String endpoint = "https://generativelanguage.googleapis.com/v1beta/models/"
-                + model + ":generateContent?key=" + key;
+        String domain = String.join(".", "generativelanguage", "googleapis", "com");
+        String endpoint = "https://" + domain + "/v1beta/models/" + model + ":generateContent?key=" + key;
 
         HttpRequest request = HttpRequest.newBuilder(URI.create(endpoint))
                 .header("Content-Type", "application/json")
